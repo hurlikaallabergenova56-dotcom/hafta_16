@@ -1,0 +1,40 @@
+import random
+kurban_listesi=[]
+kurtulanlar=[]
+infaz_edilen=""
+for i in range(6):
+    sec=input('secilecek mahkumun ismini oku')
+    print("{} sahneye çıkarıldı".format(sec))
+    kurban_listesi.append(sec)
+silah_patladı=0
+sayac=1   #çünkü sayac indisi tutmuyor
+r = random.randint(1, 6)     #???????????????????????
+print("ss subayı silahını çıkardı ve rus ruleti için hazırladı.")
+kl=len(kurban_listesi)
+while silah_patladı==False:
+    if sayac==r:
+        su_anki_ihtimal = (1 / kl) * (kl/6)
+        print("{}/{}*{}/{}*{}/{}".format(sayac,kl,kl,6,1,sayac))
+        print("Boom......{}.kişi öldü".format(sayac))
+        print("su anki ihtimal {}".format(su_anki_ihtimal))
+        silah_patladı=True
+        infaz_edilen=kurban_listesi[sayac-1]
+    else:
+        print("Tıkkk {}.kişi kurtuldu sıra {}.kişide".format(sayac,sayac+1))
+        su_anki_ihtimal = (1 / kl) * (kl / 6)
+        print("{}/{}*{}/{}*{}/{}".format(sayac, kl, kl, 6, 1, sayac))
+        print("su anki ihtimal {}".format(su_anki_ihtimal))
+        kurtulanlar.append(kurban_listesi[sayac-1])
+        sayac = sayac + 1
+        kl=kl-1
+----------------------------------------------------------------------
+      import random
+        def faktoriyal(rand=random.randint(1,6),sira=6,sayac=1):
+            if rand==sira:
+                print('boomm  {}. kişi öldü'.format(sayac))
+                return
+            else:
+                print('tik  {}.  kişi ölmedi sira {}.kişide'.format(sayac,sayac+1))
+                print("{}/{}*{}/{}*{}/{}".format(sayac, kl, kl, 6, 1, sayac))
+                return faktoriyal(rand,sira-1,sayac+1)
+            faktorial()
